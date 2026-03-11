@@ -1,0 +1,43 @@
+<main id="register" class="container py-5 px-3">
+    <h1 class="mb-5">Créer un compte</h1>
+
+    <?php if (!empty($errors)): ?>
+        <div class="alert alert-danger mt-3">
+            <ul class="mb-0">
+                <?php foreach ($errors as $error): ?>
+                    <li><?= htmlspecialchars($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+
+    <form action="index.php?route=check-register" method="post" class="mt-4" style="max-width: 480px;">
+        <input type="hidden" name="csrf-token" value="<?= htmlspecialchars($csrfToken) ?>" />
+
+        <div class="mb-3">
+            <label for="username" class="form-label">Nom d'utilisateur</label>
+            <input type="text" name="username" id="username" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" name="email" id="email" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input type="password" name="password" id="password" class="form-control" required />
+            <div class="form-text">
+                8 caractères min, une majuscule, une minuscule, un chiffre et un caractère spécial.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="confirm-password" class="form-label">Confirmez le mot de passe</label>
+            <input type="password" name="confirm-password" id="confirm-password" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">S'inscrire</button>
+        <a href="index.php?route=login" class="btn btn-link">Déjà un compte ?</a>
+    </form>
+</main>

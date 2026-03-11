@@ -1,0 +1,66 @@
+<main id="post" class="container py-5 px-3">
+
+    <h1 class="mb-3"><?= htmlspecialchars($post->getTitle()) ?></h1>
+
+    <p class="text-muted mb-4">
+        Par <strong><?= htmlspecialchars($post->getAuthor()->getUsername()) ?></strong>
+        &mdash; <?= htmlspecialchars($post->getCreatedAt()->format('d/m/Y')) ?> &nbsp;
+        <?php foreach ($post->getCategories() as $cat): ?>
+            <a href="index.php?route=category&category_id=<?= $cat->getId() ?>"
+               class="badge bg-secondary text-decoration-none me-1">
+                <?= htmlspecialchars($cat->getTitle()) ?>
+            </a>
+        <?php endforeach; ?>
+    </p>
+
+    <article class="card mb-5">
+        <div class="card-body">
+            <?= $post->getContent() ?>
+        </div>
+    </article>
+
+    <section id="comments">
+        <h2 class="mt-5 mb-4">
+            Commentaires (<?= count($comments) ?>)
+        </h2>
+
+        <?php if (empty($comments)): ?>
+            <p class="text-muted">Soyez le premier à commenter cet article.</p>
+        <?php else: ?>
+            <?php foreach ($comments as $comment): ?>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <p class="card-text">
+                            <?= nl2br(htmlspecialchars($comment->getContent())) ?>
+                        </p>
+                        <footer class="text-muted small">
+                            Par <strong><?= htmlspecialchars($comment->getUser()->getUsername()) ?></strong>
+                        </footer>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
+
+        <?php if (isset($_SESSION['user'])): ?>
+            <h3 class="mt-5 mb-3">Laisser un commentaire</h3>
+            <form action="index.php?route=check-comment" method="post">
+                <input type="hidden" name="csrf-token" value="<?= htmlspecialchars($csrfToken) ?>" />
+                <input type="hidden" name="post_id" value="<?= $post->getId() ?>" />
+                <div class="mb-3">
+                    <label for="content" class="form-label">Votre commentaire</label>
+                    <textarea name="content" id="content" rows="4"
+                              class="form-control"
+                              required
+                              placeholder="Écrivez votre commentaire ici..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    Publier le commentaire
+                </button>
+            </form>
+        <?php else: ?>
+            <div class="alert alert-info mt-4">
+                <a href="index.php?route=login">Connectez-vous</a> pour laisser un commentaire.
+            </div>
+        <?php endif; ?>
+    </section>
+</main>

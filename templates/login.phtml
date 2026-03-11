@@ -1,0 +1,32 @@
+<main id="login" class="container py-5 px-3">
+    <h1 class="mb-5">Secured Blog</h1>
+
+    <h2 class="mt-5">Connexion</h2>
+
+    <?php if (!empty($errors)): ?>
+        <div class="alert alert-danger mt-3">
+            <ul class="mb-0">
+                <?php foreach ($errors as $error): ?>
+                    <li><?= htmlspecialchars($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+
+    <form action="index.php?route=check-login" method="post" class="mt-4" style="max-width: 480px;">
+        <input type="hidden" name="csrf-token" id="csrf-token" value="<?= htmlspecialchars($csrfToken) ?>" />
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" name="email" id="email" class="form-control" required autocomplete="email"/>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input type="password" name="password" id="password" class="form-control" required autocomplete="current-password"/>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+        <a href="index.php?route=register" class="btn btn-link">Pas encore de compte ?</a>
+    </form>
+</main>
